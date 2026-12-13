@@ -214,22 +214,31 @@ unsrc_data() {
 
 use_conda() {
     case $HOSTNAME in
-        imkasf-modlnsf)
-            CONDA_DIR=$SOFTWARE/miniconda3
+        Fenrir)
+            CONDA_DIR=$SOFTWARE/miniforge3
             ;;
         *)
             CONDA_DIR=$HOME/anaconda3
             ;;
     esac
-    echo "Initilize conda: $CONDA_DIR"
+    case $1 in
+        mamba)
+            flavor=mamba
+            MAMBA_ROOT_PREFIX=$CONDA_DIR
+            ;;
+        *)
+            flavor=conda
+            ;;
+    esac
+    echo "Initilize $flavor: $CONDA_DIR"
     # >>> conda initialize >>>
     # !! Contents within this block are managed by 'conda init' !!
-    __conda_setup="$('${CONDA_DIR}/bin/conda' 'shell.bash' 'hook' 2> /dev/null)"
+    __conda_setup="$('${CONDA_DIR}/bin/${flavor}' 'shell.bash' 'hook' 2> /dev/null)"
     if [ $? -eq 0 ]; then
         eval "$__conda_setup"
     else
-        if [ -f "${CONDA_DIR}/etc/profile.d/conda.sh" ]; then
-            . "${CONDA_DIR}/etc/profile.d/conda.sh"
+        if [ -f "${CONDA_DIR}/etc/profile.d/${flavor}.sh" ]; then
+            . "${CONDA_DIR}/etc/profile.d/${flavor}.sh"
         else
             export PATH="${CONDA_DIR}/bin:$PATH"
         fi
