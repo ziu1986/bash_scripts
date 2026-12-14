@@ -273,6 +273,24 @@ else
     start_agent;                                                            
 fi
 
+function compress_pdf() {
+    input_file=${1}
+    opt=${2}
+    output_file=${input_file/.pdf/-compressed.pdf}
+    echo "Compressing ${input_file}..."
+    case ${opt} in
+        high)
+            opt="-dPDFSETTINGS=/ebook"
+            echo "... with option 'high'."
+            ;;
+        *)
+            opt=""
+            ;;
+    esac
+    
+    gs -sDEVICE=pdfwrite -dCompatibilityLevel=1.4 ${opt} -dNOPAUSE -dQUIET -dBATCH -sOutputFile=${output_file} ${input_file}
+}
+
 # Alias
 alias bwsync='$SOFTWARE/bwSyncShare-Linux64*.AppImage &'
 alias mendeley='$SOFTWARE/mendeley-reference-manager*.AppImage --no-sandbox &'
